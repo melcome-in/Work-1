@@ -75,9 +75,6 @@ const App = () => {
           isEnvelopeOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Top Ornamental Filigree Banner */}
-        <div className="w-full h-2 bg-gradient-to-r from-obsidian via-gold-primary to-obsidian opacity-80" />
-
         {/* Hero Section: Royal Proclamation & Couple Monogram */}
         <header
           ref={heroSectionRef}
