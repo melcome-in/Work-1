@@ -581,7 +581,6 @@ const ScratchRevealDate = () => {
         {!isRevealed ? (
           <>
             <span className="font-montserrat text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-gold-accent/90 flex items-center gap-1.5 bg-gradient-to-r from-[#B8821F]/20 via-[#E8BC46]/20 to-[#B8821F]/20 px-3.5 py-1 rounded-full border border-gold-primary/30">
-              <Sparkles className="w-3 h-3 text-[#E8BC46]" />
               <span>{scratchPercent > 0 ? `${scratchPercent}% Foil Cleared` : 'Swipe to scratch gold leaf to reveal'}</span>
             </span>
             <button
