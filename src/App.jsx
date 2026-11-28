@@ -166,7 +166,7 @@ const App = () => {
                 With love and best wishes from
               </p>
               <p 
-                className="font-cinzel text-sm sm:text-lg font-bold text-gold-foil tracking-wider uppercase pb-4"
+                className="font-cinzel text-xs sm:text-lg font-bold text-gold-foil tracking-wider uppercase pb-4"
                 style={{ fontVariantLigatures: 'none' }}
               >
                 Zidan, Haiza, Sheikha <span style={{ wordSpacing: '0.15em', margin: '0 0.15em' }}>&amp;</span> Pathil Family
