@@ -192,7 +192,7 @@ const App = () => {
         <InteractiveFirstDance />
 
         {/* Ceremonial Footer */}
-        <footer className="py-10 sm:py-14 px-3 sm:px-4 border-t border-gold-primary/25 text-center">
+        <footer className="pt-10 pb-4 sm:pt-14 md:pb-14 px-3 sm:px-4 border-t border-gold-primary/25 text-center">
           <p className="font-amiri text-xl sm:text-2xl text-gold-foil mb-2">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
           </p>
