@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import confetti from 'canvas-confetti';
-import { Sparkles, Eye, MapPin, ExternalLink } from 'lucide-react';
+import { Eye, MapPin, ExternalLink } from 'lucide-react';
 
 const ScratchRevealDate = () => {
   const [isRevealed, setIsRevealed] = useState(false);
@@ -594,7 +594,6 @@ const ScratchRevealDate = () => {
           </>
         ) : (
           <span className="font-montserrat text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-gold-accent flex items-center gap-2">
-            <Sparkles className="w-3 h-3 text-gold-primary" />
             <span>The Sacred Date Has Been Illuminated</span>
           </span>
         )}
