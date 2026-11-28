@@ -343,22 +343,21 @@ const AudioPlayer = forwardRef(({ externalAudioSrc = '' }, ref) => {
 
       {/* Fixed Top-Right Audio Pill */}
       <div 
-        className="fixed z-50 transition-all duration-300"
-        style={{ top: '16px', right: '16px' }}
+        className="fixed top-2.5 right-2.5 md:top-4 md:right-4 z-50 transition-all duration-300"
       >
         <button
           type="button"
           onClick={toggleMusic}
           aria-label={isPlaying ? 'Mute wedding music' : 'Play wedding music'}
-          className="group flex items-center gap-2 sm:gap-3 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-obsidian/90 backdrop-blur-md border border-gold-primary/40 hover:border-gold-primary shadow-gold-glow transition-all duration-300"
+          className="group flex items-center gap-1.5 md:gap-3 px-2.5 py-1.5 md:px-4 md:py-2.5 rounded-full bg-obsidian/90 backdrop-blur-md border border-gold-primary/40 hover:border-gold-primary shadow-gold-glow transition-all duration-300"
         >
           {/* Golden Frequency Visualizer */}
-          <div className="flex items-end gap-[2px] sm:gap-[3px] h-3.5 sm:h-4 w-4 sm:w-5" aria-hidden="true">
+          <div className="flex items-end gap-[2px] md:gap-[3px] h-3 md:h-4 w-3.5 md:w-5" aria-hidden="true">
             {bars.map((height, idx) => (
               <span
                 key={idx}
                 style={{ height: `${height}%` }}
-                className={`w-[2px] sm:w-[2.5px] rounded-full transition-all duration-200 ${
+                className={`w-[2px] md:w-[2.5px] rounded-full transition-all duration-200 ${
                   isPlaying
                     ? 'bg-gradient-to-t from-gold-primary to-gold-accent'
                     : 'bg-gold-primary/40'
@@ -367,15 +366,15 @@ const AudioPlayer = forwardRef(({ externalAudioSrc = '' }, ref) => {
             ))}
           </div>
 
-          <span className="font-montserrat text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.22em] uppercase text-parchment/90 hidden xs:inline">
+          <span className="font-montserrat text-[9px] md:text-[10px] tracking-[0.18em] md:tracking-[0.22em] uppercase text-parchment/90 hidden xs:inline">
             {isPlaying ? (externalAudioSrc ? 'Music Playing' : 'Maqam Hijaz') : 'Sound Off'}
           </span>
 
           <span className="text-gold-primary group-hover:text-gold-accent transition-colors">
             {isPlaying ? (
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="w-3.5 h-3.5 md:w-4 md:h-4" />
             ) : (
-              <VolumeX className="w-4 h-4 opacity-70" />
+              <VolumeX className="w-3.5 h-3.5 md:w-4 md:h-4 opacity-70" />
             )}
           </span>
         </button>

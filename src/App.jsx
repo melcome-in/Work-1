@@ -81,12 +81,22 @@ const App = () => {
         {/* Hero Section: Royal Proclamation & Couple Monogram */}
         <header
           ref={heroSectionRef}
-          className="relative pt-10 sm:pt-20 pb-8 sm:pb-16 px-2.5 sm:px-4 max-w-4xl mx-auto text-center"
+          className="relative pt-14 sm:pt-20 pb-8 sm:pb-16 px-2.5 sm:px-4 max-w-4xl mx-auto text-center"
         >
           {/* Moorish Grand Archway Frame */}
-          <div className="relative rounded-t-[80px] xs:rounded-t-[110px] sm:rounded-t-[220px] rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-emerald-royal/95 via-[#071C15]/95 to-obsidian/95 border border-gold-primary/60 sm:border-2 shadow-gold-glow px-3.5 sm:px-14 pt-8 sm:pt-20 pb-7 sm:pb-14 overflow-hidden">
+          <div className="relative rounded-t-[80px] xs:rounded-t-[110px] sm:rounded-t-[220px] rounded-b-[28px] sm:rounded-b-3xl bg-gradient-to-b from-emerald-royal/95 via-[#071C15]/95 to-obsidian/95 border border-gold-primary/60 sm:border-2 shadow-gold-glow px-5 sm:px-14 pt-8 sm:pt-20 pb-8 sm:pb-14 overflow-hidden">
             {/* Inner Arch Filigree Line */}
-            <div className="pointer-events-none absolute inset-1.5 sm:inset-3 rounded-t-[74px] xs:rounded-t-[104px] sm:rounded-t-[210px] rounded-b-xl sm:rounded-b-2xl border border-gold-primary/25" />
+            <div className="pointer-events-none absolute inset-1.5 sm:inset-3 rounded-t-[74px] xs:rounded-t-[104px] sm:rounded-t-[210px] rounded-b-[22px] sm:rounded-b-2xl border border-gold-primary/25" />
+
+            {/* Subtle Mobile Bottom Gold Flourish */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2 opacity-60 md:hidden"
+            >
+              <span className="w-8 h-[1px] bg-gradient-to-r from-transparent to-gold-primary/70" />
+              <span className="text-gold-primary text-[9px] leading-none">❖</span>
+              <span className="w-8 h-[1px] bg-gradient-to-l from-transparent to-gold-primary/70" />
+            </div>
 
             {/* Bismillah Calligraphy */}
             <p className="hero-reveal font-amiri text-xl sm:text-4xl text-gold-foil mb-1.5 sm:mb-2 tracking-wide">
@@ -96,7 +106,7 @@ const App = () => {
             <p className="hero-reveal font-cormorant italic text-xs sm:text-lg text-parchment/85 mb-5 sm:mb-8 leading-snug">
               In the name of Allah,
               <br />
-              The most beneficent and the most merciful
+              The most Beneficent and the most Merciful
             </p>
 
             {/* Formal Invitation Text */}
@@ -117,7 +127,7 @@ const App = () => {
                 <p className="font-cormorant italic text-sm sm:text-xl text-gold-accent mt-1.5 sm:mt-2 font-medium">
                   S/o Mr. Mohammed <span style={{ wordSpacing: '0.15em', margin: '0 0.15em' }}>&amp;</span> Mrs. Shamla Mohammed
                 </p>
-                <p className="font-montserrat text-[11px] sm:text-sm text-parchment/75 mt-0.5 sm:mt-1">
+                <p className="font-montserrat text-[10px] sm:text-sm text-parchment/75 mt-0.5 sm:mt-1 leading-relaxed px-1 sm:px-0">
                   Pathil House, Kollannoor, Eravakkad P.O.
                 </p>
               </div>
@@ -142,7 +152,7 @@ const App = () => {
                 <p className="font-cormorant italic text-sm sm:text-xl text-gold-accent mt-1.5 sm:mt-2 font-medium">
                   D/o Mr. C K Sulaiman <span style={{ wordSpacing: '0.15em', margin: '0 0.15em' }}>&amp;</span> Mrs. Safeena Sulaiman
                 </p>
-                <p className="font-montserrat text-[11px] sm:text-sm text-parchment/75 mt-0.5 sm:mt-1">
+                <p className="font-montserrat text-[10px] sm:text-sm text-parchment/75 mt-0.5 sm:mt-1 leading-relaxed px-1 sm:px-0">
                   Changarath Kuttikattil House, Thalakkassery, Kajanagar
                 </p>
               </div>
@@ -161,12 +171,12 @@ const App = () => {
             </p>
 
             {/* Best Wishes & Family Signature */}
-            <div className="hero-reveal mt-5 sm:mt-8 pt-4 sm:pt-6 pb-4 border-t border-gold-primary/35 max-w-md mx-auto">
+            <div className="hero-reveal mt-5 sm:mt-8 pt-4 sm:pt-6 pb-0 sm:pb-4 border-t border-gold-primary/35 max-w-md mx-auto">
               <p className="font-cormorant italic text-sm sm:text-lg text-parchment/80 mb-1 sm:mb-2">
                 With love and best wishes from
               </p>
               <p 
-                className="font-cinzel text-xs sm:text-lg font-bold text-gold-foil tracking-wider uppercase pb-4"
+                className="font-cinzel text-xs sm:text-lg font-bold text-gold-foil tracking-wider uppercase pb-0 sm:pb-4"
                 style={{ fontVariantLigatures: 'none' }}
               >
                 Zidan, Haiza, Sheikha <span style={{ wordSpacing: '0.15em', margin: '0 0.15em' }}>&amp;</span> Pathil Family
