@@ -152,7 +152,7 @@ const InteractiveFirstDance = () => {
           {/* Top Celestial Zone: Glowing Crescent Moon (Hilal) & Rub el Hizb Eight-Pointed Star */}
           <div className="relative z-10 pt-9 sm:pt-12 px-6 flex flex-col items-center">
             <div className="relative flex items-center justify-center mb-3 sm:mb-4 animate-noor-shimmer">
-              {/* Outer Geometric Rub el Hizb (8-Pointed Islamic Star) */}
+              {/* Luminous Crescent Moon (Hilal) & Star */}
               <svg
                 width="68"
                 height="68"
@@ -160,25 +160,6 @@ const InteractiveFirstDance = () => {
                 fill="none"
                 className="drop-shadow-[0_0_18px_rgba(252,246,186,0.6)]"
               >
-                <rect
-                  x="19"
-                  y="19"
-                  width="42"
-                  height="42"
-                  stroke="#D4AF37"
-                  strokeWidth="1.1"
-                  strokeOpacity="0.55"
-                />
-                <rect
-                  x="19"
-                  y="19"
-                  width="42"
-                  height="42"
-                  transform="rotate(45 40 40)"
-                  stroke="#D4AF37"
-                  strokeWidth="1.1"
-                  strokeOpacity="0.55"
-                />
                 {/* Luminous Crescent Moon (Hilal) */}
                 <path
                   d="M44 24 C34.5 24 27 31.5 27 41 C27 50.5 34.5 58 44 58 C38.5 55.2 35.2 48.6 35.2 41 C35.2 33.4 38.5 26.8 44 24 Z"
