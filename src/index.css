@@ -114,3 +114,36 @@ h1, h2, h3, h4 {
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0 !important;
 }
 
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes slow-shimmer {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: gentle-sway 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-sway-delayed {
+  transform-origin: top center;
+  animation: gentle-sway 6.2s ease-in-out 1.4s infinite;
+}
+
+.animate-noor-shimmer {
+  animation: slow-shimmer 4s ease-in-out infinite;
+}
+
+
