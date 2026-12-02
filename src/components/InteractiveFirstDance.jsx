@@ -1,20 +1,17 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import React, { useRef, useEffect } from 'react';
 
 /**
- * Interactive Islamic Nikah Centerpiece — "A Moment of Forever"
- * Replaces the couple dance portrait inside the Grand Moorish Archway with
- * an interactive glowing golden Masjid dome & minarets silhouette, crescent moon (Hilal),
- * swaying golden Fanous lanterns, rising golden Noor star particles, and animated
- * Arabic Nikah Dua calligraphy ("Barakallahu Lakuma").
+ * Illuminated Islamic Nikah Centerpiece — "A Moment of Forever"
+ * Displays the always-illuminated golden Masjid dome & minarets silhouette,
+ * crescent moon (Hilal) inside an 8-pointed Rub el Hizb star, swaying golden
+ * Fanous lanterns, rising golden Noor star particles, and glowing Arabic Nikah
+ * Dua calligraphy ("Barakallahu Lakuma") inside the Grand Moorish Archway.
  */
 const InteractiveFirstDance = () => {
   const containerRef = useRef(null);
   const particlesCanvasRef = useRef(null);
-  const burstRef = useRef(0);
-  const [isBlessed, setIsBlessed] = useState(false);
 
-  // Interactive twinkling stars & rising golden Noor particle system inside the arch
+  // Twinkling stars & rising golden Noor particle system inside the arch
   useEffect(() => {
     const canvas = particlesCanvasRef.current;
     if (!canvas) return;
@@ -38,11 +35,11 @@ const InteractiveFirstDance = () => {
       size: Math.random() * 2.1 + 0.7,
       speedY: -(Math.random() * 0.42 + 0.14),
       speedX: (Math.random() - 0.5) * 0.25,
-      alpha: Math.random() * 0.65 + 0.2,
+      alpha: Math.random() * 0.65 + 0.25,
       pulse: Math.random() * Math.PI * 2,
     }));
 
-    // Static twinkling sky stars in the upper dome vault
+    // Twinkling sky stars in the upper dome vault
     const stars = Array.from({ length: 24 }, () => ({
       x: Math.random() * width,
       y: Math.random() * (height * 0.52),
@@ -54,24 +51,19 @@ const InteractiveFirstDance = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const boost = burstRef.current;
-      if (burstRef.current > 0) {
-        burstRef.current = Math.max(0, burstRef.current - 0.015);
-      }
-
       // Draw twinkling sky stars
       for (let s of stars) {
         s.phase += s.speed;
-        const starAlpha = Math.min(1, (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase))) + boost * 0.4);
+        const starAlpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
         ctx.fillStyle = `rgba(252, 246, 186, ${starAlpha})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius + boost * 0.5, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // Draw rising golden Noor particles
       for (let p of particles) {
-        p.y += p.speedY * (1 + boost * 2.2);
+        p.y += p.speedY;
         p.x += p.speedX;
         p.pulse += 0.03;
 
@@ -80,7 +72,7 @@ const InteractiveFirstDance = () => {
           p.x = Math.random() * width;
         }
 
-        const currentAlpha = Math.min(1, p.alpha * (0.6 + 0.4 * Math.sin(p.pulse)) + boost * 0.35);
+        const currentAlpha = Math.min(1, p.alpha * (0.65 + 0.35 * Math.sin(p.pulse)) + 0.12);
         ctx.fillStyle = `rgba(232, 200, 104, ${currentAlpha})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -97,11 +89,6 @@ const InteractiveFirstDance = () => {
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
-
-  const handleIlluminate = () => {
-    burstRef.current = 1;
-    setIsBlessed((prev) => !prev);
-  };
 
   return (
     <section
@@ -121,40 +108,22 @@ const InteractiveFirstDance = () => {
         </p>
       </div>
 
-      {/* Grand Moorish Islamic Archway Card */}
+      {/* Grand Illuminated Moorish Islamic Archway Card */}
       <div className="relative max-w-md sm:max-w-lg mx-auto">
-        <div
-          onClick={handleIlluminate}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleIlluminate();
-            }
-          }}
-          aria-label="Tap to illuminate the Nikah blessing archway"
-          className={`relative w-full h-[495px] sm:h-[570px] cursor-pointer rounded-t-[140px] sm:rounded-t-[200px] rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-[#04120D] via-[#082118] to-[#030A07] border sm:border-2 transition-all duration-700 flex flex-col items-center justify-between overflow-hidden group ${
-            isBlessed
-              ? 'border-gold-accent shadow-gold-glow-lg'
-              : 'border-gold-primary/60 shadow-gold-glow'
-          }`}
-        >
+        <div className="relative w-full h-[495px] sm:h-[570px] rounded-t-[140px] sm:rounded-t-[200px] rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-[#04120D] via-[#082118] to-[#030A07] border border-gold-accent sm:border-2 shadow-gold-glow-lg flex flex-col items-center justify-between overflow-hidden group">
           {/* Inner Moorish Arch Filigree Line */}
-          <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-t-[132px] sm:rounded-t-[188px] rounded-b-xl sm:rounded-b-2xl border border-gold-primary/30" />
+          <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-t-[132px] sm:rounded-t-[188px] rounded-b-xl sm:rounded-b-2xl border border-gold-primary/35" />
 
-          {/* Subtle Islamic Geometric Halo Behind Dome */}
+          {/* Luminous Islamic Geometric Halo Behind Dome */}
           <div
-            className={`pointer-events-none absolute top-[22%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[320px] h-[260px] sm:h-[320px] rounded-full transition-opacity duration-700 ${
-              isBlessed ? 'opacity-90' : 'opacity-55'
-            }`}
+            className="pointer-events-none absolute top-[22%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[320px] h-[260px] sm:h-[320px] rounded-full opacity-90"
             style={{
               background:
-                'radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%)',
+                'radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, rgba(212, 175, 55, 0.09) 45%, transparent 72%)',
             }}
           />
 
-          {/* Interactive Starry Night & Rising Golden Noor Canvas */}
+          {/* Starry Night & Rising Golden Noor Canvas */}
           <canvas
             ref={particlesCanvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-0"
@@ -163,25 +132,25 @@ const InteractiveFirstDance = () => {
           {/* Hanging Swaying Golden Fanous Lanterns (Left & Right) */}
           <div className="pointer-events-none absolute top-14 sm:top-20 left-8 sm:left-14 z-10 animate-lantern-sway">
             <svg width="26" height="74" viewBox="0 0 26 74" fill="none">
-              <line x1="13" y1="0" x2="13" y2="30" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.65" />
-              <path d="M9 30 L17 30 L20 37 L6 37 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.18)" />
-              <rect x="7" y="37" width="12" height="22" rx="2" stroke="#E8C868" strokeWidth="1.2" fill="rgba(252,246,186,0.14)" />
-              <ellipse cx="13" cy="48" rx="3" ry="5" fill="#FCF6BA" fillOpacity={isBlessed ? '0.85' : '0.55'} />
-              <path d="M6 59 L20 59 L13 68 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.22)" />
+              <line x1="13" y1="0" x2="13" y2="30" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.7" />
+              <path d="M9 30 L17 30 L20 37 L6 37 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.22)" />
+              <rect x="7" y="37" width="12" height="22" rx="2" stroke="#E8C868" strokeWidth="1.2" fill="rgba(252,246,186,0.18)" />
+              <ellipse cx="13" cy="48" rx="3.2" ry="5.2" fill="#FCF6BA" fillOpacity="0.9" />
+              <path d="M6 59 L20 59 L13 68 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.24)" />
             </svg>
           </div>
           <div className="pointer-events-none absolute top-14 sm:top-20 right-8 sm:right-14 z-10 animate-lantern-sway-delayed">
             <svg width="26" height="74" viewBox="0 0 26 74" fill="none">
-              <line x1="13" y1="0" x2="13" y2="26" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.65" />
-              <path d="M9 26 L17 26 L20 33 L6 33 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.18)" />
-              <rect x="7" y="33" width="12" height="22" rx="2" stroke="#E8C868" strokeWidth="1.2" fill="rgba(252,246,186,0.14)" />
-              <ellipse cx="13" cy="44" rx="3" ry="5" fill="#FCF6BA" fillOpacity={isBlessed ? '0.85' : '0.55'} />
-              <path d="M6 55 L20 55 L13 64 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.22)" />
+              <line x1="13" y1="0" x2="13" y2="26" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.7" />
+              <path d="M9 26 L17 26 L20 33 L6 33 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.22)" />
+              <rect x="7" y="33" width="12" height="22" rx="2" stroke="#E8C868" strokeWidth="1.2" fill="rgba(252,246,186,0.18)" />
+              <ellipse cx="13" cy="44" rx="3.2" ry="5.2" fill="#FCF6BA" fillOpacity="0.9" />
+              <path d="M6 55 L20 55 L13 64 Z" stroke="#D4AF37" strokeWidth="1.1" fill="rgba(212,175,55,0.24)" />
             </svg>
           </div>
 
           {/* Top Celestial Zone: Glowing Crescent Moon (Hilal) & Rub el Hizb Eight-Pointed Star */}
-          <div className="relative z-10 pt-8 sm:pt-11 px-6 flex flex-col items-center">
+          <div className="relative z-10 pt-9 sm:pt-12 px-6 flex flex-col items-center">
             <div className="relative flex items-center justify-center mb-3 sm:mb-4 animate-noor-shimmer">
               {/* Outer Geometric Rub el Hizb (8-Pointed Islamic Star) */}
               <svg
@@ -189,7 +158,7 @@ const InteractiveFirstDance = () => {
                 height="68"
                 viewBox="0 0 80 80"
                 fill="none"
-                className="drop-shadow-[0_0_16px_rgba(212,175,55,0.55)]"
+                className="drop-shadow-[0_0_18px_rgba(252,246,186,0.6)]"
               >
                 <rect
                   x="19"
@@ -198,7 +167,7 @@ const InteractiveFirstDance = () => {
                   height="42"
                   stroke="#D4AF37"
                   strokeWidth="1.1"
-                  strokeOpacity="0.45"
+                  strokeOpacity="0.55"
                 />
                 <rect
                   x="19"
@@ -208,7 +177,7 @@ const InteractiveFirstDance = () => {
                   transform="rotate(45 40 40)"
                   stroke="#D4AF37"
                   strokeWidth="1.1"
-                  strokeOpacity="0.45"
+                  strokeOpacity="0.55"
                 />
                 {/* Luminous Crescent Moon (Hilal) */}
                 <path
@@ -230,50 +199,30 @@ const InteractiveFirstDance = () => {
               </svg>
             </div>
 
-            {/* Animated Arabic Nikah Blessing Calligraphy (Prophetic Dua) */}
+            {/* Illuminated Arabic Nikah Blessing Calligraphy */}
             <p
               dir="rtl"
               lang="ar"
-              className={`font-amiri text-xl sm:text-[26px] leading-relaxed tracking-normal transition-all duration-700 ${
-                isBlessed
-                  ? 'text-[#FCF6BA] drop-shadow-[0_0_14px_rgba(252,246,186,0.65)]'
-                  : 'text-gold-foil drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]'
-              }`}
+              className="font-amiri text-xl sm:text-[26px] leading-relaxed tracking-normal text-[#FCF6BA] drop-shadow-[0_0_14px_rgba(252,246,186,0.65)]"
             >
               بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
             </p>
 
             {/* English Translation & Quranic Reflection */}
-            <p className="mt-2 font-cormorant italic text-xs sm:text-[15px] text-parchment/85 max-w-xs sm:max-w-sm leading-snug">
+            <p className="mt-2 font-cormorant italic text-xs sm:text-[15px] text-parchment/90 max-w-xs sm:max-w-sm leading-snug">
               &ldquo;May Allah bless you both and unite you together in goodness&rdquo;
             </p>
-            <p className="mt-1 font-montserrat text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-gold-primary/80">
-              {isBlessed ? '✦ Ameen • Surah Ar-Rum 30:21 ✦' : 'Nikah Blessing • Shaheer & Nidha'}
+            <p className="mt-1.5 font-montserrat text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-gold-accent/90">
+              ✦ Ameen • Surah Ar-Rum 30:21 ✦
             </p>
-
-            {/* Interactive Tap-to-Illuminate Blessing Pill */}
-            <div className="mt-3">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-montserrat text-[9px] sm:text-[10px] uppercase tracking-[0.18em] transition-all duration-500 ${
-                  isBlessed
-                    ? 'border-gold-accent bg-gold-primary/20 text-[#FCF6BA] shadow-gold-glow'
-                    : 'border-gold-primary/40 bg-[#061812]/80 text-gold-accent group-hover:border-gold-accent'
-                }`}
-              >
-                <Sparkles className="h-3 w-3 text-gold-accent" strokeWidth={1.5} />
-                {isBlessed ? 'Ameen — Light Illuminated' : 'Tap Arch to Say Ameen'}
-              </span>
-            </div>
           </div>
 
           {/* Floor Golden Spotlight Glow */}
           <div
-            className={`absolute bottom-0 w-full h-44 pointer-events-none z-0 transition-opacity duration-700 ${
-              isBlessed ? 'opacity-100' : 'opacity-75'
-            }`}
+            className="absolute bottom-0 w-full h-44 pointer-events-none z-0 opacity-100"
             style={{
               background:
-                'radial-gradient(ellipse 75% 50% at 50% 92%, rgba(212, 175, 55, 0.36) 0%, rgba(212, 175, 55, 0.12) 50%, transparent 78%)',
+                'radial-gradient(ellipse 75% 50% at 50% 92%, rgba(212, 175, 55, 0.38) 0%, rgba(212, 175, 55, 0.14) 50%, transparent 78%)',
             }}
           />
 
@@ -283,7 +232,7 @@ const InteractiveFirstDance = () => {
               viewBox="0 0 420 200"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-auto max-h-[205px] sm:max-h-[225px] drop-shadow-[0_8px_24px_rgba(212,175,55,0.22)] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              className="w-full h-auto max-h-[210px] sm:max-h-[235px] drop-shadow-[0_8px_28px_rgba(212,175,55,0.28)] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               aria-hidden="true"
             >
               <defs>
@@ -293,13 +242,13 @@ const InteractiveFirstDance = () => {
                   <stop offset="100%" stopColor="#8A6621" />
                 </linearGradient>
                 <linearGradient id="domeFill" x1="210" y1="28" x2="210" y2="178" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="rgba(252, 246, 186, 0.24)" />
-                  <stop offset="55%" stopColor="rgba(212, 175, 55, 0.10)" />
+                  <stop offset="0%" stopColor="rgba(252, 246, 186, 0.28)" />
+                  <stop offset="55%" stopColor="rgba(212, 175, 55, 0.12)" />
                   <stop offset="100%" stopColor="rgba(6, 24, 18, 0.85)" />
                 </linearGradient>
                 <radialGradient id="sanctuaryGlow" cx="50%" cy="65%" r="50%">
-                  <stop offset="0%" stopColor={isBlessed ? 'rgba(252, 246, 186, 0.85)' : 'rgba(232, 200, 104, 0.55)'} />
-                  <stop offset="100%" stopColor="rgba(212, 175, 55, 0.05)" />
+                  <stop offset="0%" stopColor="rgba(252, 246, 186, 0.9)" />
+                  <stop offset="100%" stopColor="rgba(212, 175, 55, 0.08)" />
                 </radialGradient>
               </defs>
 
@@ -367,8 +316,8 @@ const InteractiveFirstDance = () => {
                 strokeWidth="1.6"
               />
               {/* Central Dome Ribbed Filigree Lines */}
-              <path d="M210 30 C192 55 186 84 188 112" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.45" />
-              <path d="M210 30 C228 55 234 84 232 112" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.45" />
+              <path d="M210 30 C192 55 186 84 188 112" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.5" />
+              <path d="M210 30 C228 55 234 84 232 112" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.5" />
 
               {/* Mosque Facade & Cornice */}
               <rect
@@ -405,8 +354,8 @@ const InteractiveFirstDance = () => {
 
               {/* Courtyard Reflection & Baseline */}
               <line x1="36" y1="178" x2="384" y2="178" stroke="url(#masjidGoldStroke)" strokeWidth="1.5" />
-              <line x1="80" y1="184" x2="340" y2="184" stroke="#D4AF37" strokeWidth="0.8" strokeOpacity="0.45" />
-              <line x1="130" y1="190" x2="290" y2="190" stroke="#D4AF37" strokeWidth="0.6" strokeOpacity="0.28" />
+              <line x1="80" y1="184" x2="340" y2="184" stroke="#D4AF37" strokeWidth="0.8" strokeOpacity="0.5" />
+              <line x1="130" y1="190" x2="290" y2="190" stroke="#D4AF37" strokeWidth="0.6" strokeOpacity="0.32" />
             </svg>
           </div>
         </div>
