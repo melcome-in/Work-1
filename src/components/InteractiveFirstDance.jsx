@@ -194,7 +194,7 @@ const InteractiveFirstDance = () => {
               &ldquo;May Allah bless you both and unite you together in goodness&rdquo;
             </p>
             <p className="mt-1.5 font-montserrat text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-gold-accent/90">
-              ✦ Ameen • Surah Ar-Rum 30:21 ✦
+              Ameen • Surah Ar-Rum 30:21
             </p>
           </div>
 
