@@ -201,14 +201,14 @@ const App = () => {
           </p>
 
           {/* Creator Attribution / Copyright Note */}
-          <div className="mt-8 pt-6 border-t border-gold-primary/15 text-center">
-            <p className="font-montserrat text-[11px] sm:text-xs text-parchment/65 tracking-wider">
+          <div className="mt-6 pt-5 border-t border-gold-primary/15 text-center">
+            <p className="font-montserrat text-[9px] sm:text-[10px] text-parchment/60 tracking-wide">
               Need an invitation website like this? DM{' '}
               <a
                 href="https://www.instagram.com/melcome.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold-accent hover:text-gold-primary underline underline-offset-4 font-semibold transition-colors"
+                className="text-gold-accent hover:text-gold-primary underline underline-offset-2 font-semibold transition-colors"
               >
                 @melcome.in
               </a>
