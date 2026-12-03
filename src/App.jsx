@@ -192,16 +192,16 @@ const App = () => {
         <InteractiveFirstDance />
 
         {/* Ceremonial Footer */}
-        <footer className="pt-10 pb-4 sm:pt-14 md:pb-14 px-3 sm:px-4 border-t border-gold-primary/25 text-center">
+        <footer className="pt-8 pb-2 sm:pt-10 sm:pb-4 px-3 sm:px-4 border-t border-gold-primary/25 text-center">
           <p className="font-amiri text-xl sm:text-2xl text-gold-foil mb-2">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
           </p>
-          <p className="font-cinzel text-base sm:text-lg text-parchment/90 tracking-widest mb-3.5 sm:mb-4">
+          <p className="font-cinzel text-base sm:text-lg text-parchment/90 tracking-widest mb-2.5 sm:mb-3">
             SHAHEER &amp; NIDHA
           </p>
 
           {/* Creator Attribution / Copyright Note */}
-          <div className="mt-6 pt-5 border-t border-gold-primary/15 text-center">
+          <div className="mt-5 pt-4 border-t border-gold-primary/15 text-center">
             <p className="font-montserrat text-[9px] sm:text-[10px] text-parchment/60 tracking-wide">
               Need an invitation website like this? DM{' '}
               <a
